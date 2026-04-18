@@ -1,50 +1,41 @@
-import java.util.*;
+import java.util.Scanner;
 
-class Bogie {
-    private String type;
-    private int capacity;
-
-    public Bogie(String type, int capacity) {
-        this.type = type;
-        this.capacity = capacity;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public int getCapacity() {
-        return capacity;
-    }
-
-    @Override
-    public String toString() {
-        return type + " (Capacity: " + capacity + ")";
-    }
-}
+import java.util.regex.Pattern;
 
 public class TrainConsistManagementApp {
 
+    private static final String TRAIN_REGEX = "TRN-\\d{4}";
+    private static final String CARGO_REGEX = "PET-[A-Z]{2}";
+
+    public static boolean isValidTrainID(String trainId) {
+        return Pattern.matches(TRAIN_REGEX, trainId);
+    }
+
+    public static boolean isValidCargoCode(String cargoCode) {
+        return Pattern.matches(CARGO_REGEX, cargoCode);
+    }
+
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-        // Step 1: Create list of bogies
-        List<Bogie> bogies = Arrays.asList(
-                new Bogie("Sleeper", 72),
-                new Bogie("AC Chair", 50),
-                new Bogie("First Class", 30),
-                new Bogie("Sleeper", 72)
-        );
+        System.out.print("Enter Train ID: ");
+        String trainId = sc.nextLine();
 
-        // Step 2: Calculate total seating capacity using map + reduce
-        int totalSeats = bogies.stream()
-                .map(b -> b.getCapacity())
-                .reduce(0, Integer::sum);
+        System.out.print("Enter Cargo Code: ");
+        String cargoCode = sc.nextLine();
 
-        // Step 3: Display result
-        System.out.println("Total Seating Capacity: " + totalSeats);
+        if (isValidTrainID(trainId)) {
+            System.out.println("Valid Train ID");
+        } else {
+            System.out.println("Invalid Train ID");
+        }
 
-        // Optional: verify original list unchanged
-        System.out.println("Original Bogie List:");
-        bogies.forEach(System.out::println);
+        if (isValidCargoCode(cargoCode)) {
+            System.out.println("Valid Cargo Code");
+        } else {
+            System.out.println("Invalid Cargo Code");
+        }
+
+        sc.close();
     }
 }
