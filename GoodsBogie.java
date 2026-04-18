@@ -1,5 +1,3 @@
-
-
 public class GoodsBogie {
     String type;
     String cargo;
