@@ -1,51 +1,41 @@
-
-
 import java.util.*;
-import java.util.stream.Collectors;
+
+// Custom Exception Class
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
+    }
+}
+
+class PassengerBogie {
+    private String type;
+    private int capacity;
+
+    // Constructor that throws the custom exception
+    public PassengerBogie(String type, int capacity) throws InvalidCapacityException {
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than zero");
+        }
+        this.type = type;
+        this.capacity = capacity;
+    }
+
+    public int getCapacity() { return capacity; }
+    public String getType() { return type; }
+}
 
 public class TrainConsistManagementApp {
-
-    // Loop-based filtering
-    public static List<PassengerBogie> filterWithLoop(List<PassengerBogie> bogies) {
-        List<PassengerBogie> result = new ArrayList<>();
-        for (PassengerBogie b : bogies) {
-            if (b.getCapacity() > 60) {
-                result.add(b);
-            }
-        }
-        return result;
-    }
-
-    // Stream-based filtering
-    public static List<PassengerBogie> filterWithStream(List<PassengerBogie> bogies) {
-        return bogies.stream()
-                .filter(b -> b.getCapacity() > 60)
-                .collect(Collectors.toList());
-    }
-
     public static void main(String[] args) {
+        try {
+            // Valid Case
+            PassengerBogie s1 = new PassengerBogie("Sleeper", 72);
+            System.out.println("Created: " + s1.getType() + " with " + s1.getCapacity() + " seats.");
 
-        List<PassengerBogie> bogies = new ArrayList<>();
+            // Invalid Case (This will trigger the catch block)
+            PassengerBogie s2 = new PassengerBogie("AC Chair", -5);
 
-        // sample data
-        bogies.add(new PassengerBogie("Sleeper", 72));
-        bogies.add(new PassengerBogie("AC Chair", 50));
-        bogies.add(new PassengerBogie("First Class", 80));
-
-        // Loop timing
-        long startLoop = System.nanoTime();
-        List<PassengerBogie> loopResult = filterWithLoop(bogies);
-        long endLoop = System.nanoTime();
-
-        // Stream timing
-        long startStream = System.nanoTime();
-        List<PassengerBogie> streamResult = filterWithStream(bogies);
-        long endStream = System.nanoTime();
-
-        System.out.println("Loop Result Size: " + loopResult.size());
-        System.out.println("Stream Result Size: " + streamResult.size());
-
-        System.out.println("Loop Time: " + (endLoop - startLoop) + " ns");
-        System.out.println("Stream Time: " + (endStream - startStream) + " ns");
+        } catch (InvalidCapacityException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
     }
 }
