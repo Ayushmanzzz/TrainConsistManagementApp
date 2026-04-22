@@ -1,20 +1,28 @@
+import java.util.*;
+
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
-        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
-        String searchKey = "BG309";
+        String[] emptyTrain = {};
 
-        boolean found = linearSearch(bogieIds, searchKey);
-
-        System.out.println("Search for " + searchKey + ": " + (found ? "Found" : "Not Found"));
+        try {
+            // This should trigger the exception
+            searchWithValidation(emptyTrain, "BG101");
+        } catch (IllegalStateException e) {
+            System.err.println("Validation Error: " + e.getMessage());
+        }
     }
 
-    // UC18: Linear Search Implementation
-    public static boolean linearSearch(String[] arr, String key) {
-        for (String id : arr) {
-            if (id.equals(key)) {
-                return true; // Early termination: stop as soon as it's found
-            }
+    // UC20: Defensive Search with State Validation
+    public static boolean searchWithValidation(String[] arr, String key) {
+        // Step 1: Check if the collection is empty (The State Check)
+        if (arr == null || arr.length == 0) {
+            throw new IllegalStateException("Search failed: No bogies available in the train consist.");
         }
-        return false; // Traversed the whole list and found nothing
+
+        // Step 2: If not empty, perform the search (Reuse UC18 logic)
+        for (String id : arr) {
+            if (id.equals(key)) return true;
+        }
+        return false;
     }
 }
